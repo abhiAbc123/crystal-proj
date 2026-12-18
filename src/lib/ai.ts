@@ -80,52 +80,70 @@ export async function generateStructuredJson<T>(params: {
       : "");
 
   if (geminiKey) {
-    const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-      model
-    )}:generateContent?key=${encodeURIComponent(geminiKey)}`;
+    const primaryModel =
+      process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite";
+    const candidateModels = Array.from(
+      new Set([primaryModel, "gemini-2.5-flash", "gemini-2.5-flash-lite"])
+    );
 
-    const res = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        system_instruction: {
-          parts: [{ text: params.systemInstruction }],
-        },
-        contents: [
-          {
-            role: "user",
-            parts: [{ text: params.userPrompt }],
+    let lastStatus = 500;
+    let lastErrorText = "Gemini request failed.";
+
+    for (const model of candidateModels) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+        model
+      )}:generateContent?key=${encodeURIComponent(geminiKey)}`;
+
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          system_instruction: {
+            parts: [{ text: params.systemInstruction }],
           },
-        ],
-        generationConfig: {
-          temperature: params.temperature ?? 0.3,
-          responseMimeType: "application/json",
-        },
-      }),
-    });
+          contents: [
+            {
+              role: "user",
+              parts: [{ text: params.userPrompt }],
+            },
+          ],
+          generationConfig: {
+            temperature: params.temperature ?? 0.3,
+            responseMimeType: "application/json",
+          },
+        }),
+      });
 
-    if (!res.ok) {
-      const errorText = await res.text();
-      throw new Error(`Gemini API error (${res.status}): ${errorText}`);
+      if (!res.ok) {
+        lastStatus = res.status;
+        lastErrorText = await res.text();
+        // Retry with fallback Gemini models only on transient capacity or missing-model errors.
+        if (res.status === 404 || res.status === 429 || res.status === 503) {
+          continue;
+        }
+        throw new Error(`Gemini API error (${res.status}): ${lastErrorText}`);
+      }
+
+      const json = (await res.json()) as {
+        candidates?: Array<{
+          content?: { parts?: Array<{ text?: string }> };
+        }>;
+      };
+
+      const text = json.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text) {
+        lastErrorText = "Gemini API returned an empty response.";
+        continue;
+      }
+
+      return {
+        data: extractJsonObject<T>(text),
+        provider: "Google Gemini",
+        model,
+      };
     }
 
-    const json = (await res.json()) as {
-      candidates?: Array<{
-        content?: { parts?: Array<{ text?: string }> };
-      }>;
-    };
-
-    const text = json.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!text) {
-      throw new Error("Gemini API returned an empty response.");
-    }
-
-    return {
-      data: extractJsonObject<T>(text),
-      provider: "Google Gemini",
-      model,
-    };
+    throw new Error(`Gemini API error (${lastStatus}): ${lastErrorText}`);
   }
 
   if (groqKey) {
