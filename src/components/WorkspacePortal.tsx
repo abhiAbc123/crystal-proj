@@ -76,7 +76,7 @@ export function WorkspacePortal({
       ];
 
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#0B1B3B] via-[#122B5C] to-[#0284C7] px-4 py-16 sm:px-6">
+    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#0B1B3B] via-[#122B5C] to-[#0284C7] px-3.5 pt-16 pb-10 sm:px-6 sm:py-16">
       {/* Subtle Ambient Background Glows */}
       <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-sky-400/20 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-28 -right-24 h-96 w-96 rounded-full bg-blue-500/20 blur-3xl" />
@@ -115,7 +115,7 @@ export function WorkspacePortal({
         </div>
 
         {/* Responsive Elevated Workspace Card */}
-        <div className="overflow-hidden rounded-3xl border border-white/20 bg-white/95 p-6 shadow-2xl backdrop-blur-md sm:p-8">
+        <div className="overflow-hidden rounded-3xl border border-white/20 bg-white/95 p-5 shadow-2xl backdrop-blur-md sm:p-8">
           <div className="flex items-center justify-between gap-2">
             <span
               className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold shadow-2xs ${
@@ -183,7 +183,7 @@ export function WorkspacePortal({
           <button
             type="button"
             onClick={() => onEnterWorkspace(activeUser)}
-            className={`group mt-6 flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-sm font-semibold text-white shadow-md transition hover:shadow-lg ${
+            className={`group mt-6 flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl px-4 py-3 text-center text-sm font-semibold text-white shadow-md transition hover:shadow-lg sm:px-5 sm:py-3.5 ${
               isManager
                 ? "bg-gradient-to-r from-[#0B1B3B] to-[#1D4ED8] hover:brightness-110"
                 : "bg-gradient-to-r from-sky-600 to-[#1D4ED8] hover:brightness-110"

@@ -457,7 +457,13 @@ export function EmployeeDashboard({
             </div>
           ) : (
             <div className="mt-7 overflow-x-auto pb-1">
-              <div className="min-w-[300px]">
+              <div
+                className={
+                  myReviewsAsc.length > 5
+                    ? "min-w-[460px]"
+                    : "min-w-[300px]"
+                }
+              >
                 {/* Bar Chart Plot Area */}
                 <div className="flex gap-3">
                   {/* Y-Axis Labels */}
@@ -611,10 +617,10 @@ export function EmployeeDashboard({
                                 : "hover:bg-slate-50"
                             }`}
                           >
-                            <p className="text-xs font-semibold text-slate-700">
+                            <p className="text-[11px] font-semibold text-slate-700 sm:text-xs">
                               {r.review_month}
                             </p>
-                            <p className="text-[10px] text-slate-400">
+                            <p className="whitespace-nowrap text-[9px] text-slate-400 sm:text-[10px]">
                               Q:{r.output_quality} · A:{r.attendance} · T:
                               {r.teamwork}
                             </p>
@@ -728,7 +734,7 @@ export function EmployeeDashboard({
         )}
 
         {growth && (
-          <div className="space-y-4 p-5 sm:p-6">
+          <div className="space-y-4 p-4 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-sm leading-relaxed text-slate-800">
                 {growth.overallTrajectory}

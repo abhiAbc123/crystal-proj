@@ -892,7 +892,7 @@ export function ManagerDashboard({
             className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <div className="relative z-50 w-64 max-w-[80vw] shadow-2xl">
+          <div className="relative z-50 h-full w-72 max-w-[85vw] overflow-y-auto shadow-2xl">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(false)}
@@ -907,10 +907,10 @@ export function ManagerDashboard({
       )}
 
       {/* Main Content Area */}
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col overflow-x-clip">
         {/* Top Utility Header */}
-        <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 bg-white/95 px-4 py-3 backdrop-blur sm:px-6">
-          <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:flex-initial">
+        <header className="sticky top-0 z-20 flex flex-col gap-2.5 border-b border-slate-200/80 bg-white/95 px-3.5 py-2.5 backdrop-blur sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:py-3">
+          <div className="flex min-w-0 items-center gap-2 sm:flex-initial sm:gap-2.5">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
@@ -935,12 +935,12 @@ export function ManagerDashboard({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex items-center gap-2 sm:gap-2.5">
             <select
               aria-label="Select Review Month"
               value={selectedMonth}
               onChange={(e) => handleSelectMonth(e.target.value)}
-              className="cursor-pointer rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-2xs focus:border-blue-500 focus:outline-none"
+              className="min-w-0 flex-1 cursor-pointer rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-2xs focus:border-blue-500 focus:outline-none sm:flex-initial"
             >
               {REVIEW_MONTHS.map((m) => (
                 <option key={m.value} value={m.value}>
@@ -954,7 +954,7 @@ export function ManagerDashboard({
               onClick={handleSeedHistory}
               disabled={seeding}
               title="Seed sample multi-month reviews to Supabase"
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-50 disabled:opacity-50"
+              className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-50 disabled:opacity-50"
             >
               {seeding ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -968,7 +968,7 @@ export function ManagerDashboard({
           </div>
         </header>
 
-        <main className="animate-fade-up flex-1 space-y-6 p-4 sm:p-6">
+        <main className="animate-fade-up flex-1 space-y-5 p-3.5 sm:space-y-6 sm:p-6">
           <SetupBanner
             health={health}
             mode="db_only"
@@ -981,8 +981,8 @@ export function ManagerDashboard({
           {activeNav === "dashboard" && (
             <>
               {/* Compact Executive KPI Strip */}
-              <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
-                <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs transition hover:border-slate-300">
+              <div className="grid grid-cols-2 gap-3 sm:gap-3.5 lg:grid-cols-4">
+                <div className="rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-xs transition hover:border-slate-300 sm:p-4">
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                       Team Size
@@ -1066,8 +1066,8 @@ export function ManagerDashboard({
               {/* Main Tabbed Employee Reviews Table Card */}
               <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs">
                 {/* Tabs & Toolbar */}
-                <div className="flex flex-col justify-between gap-3 border-b border-slate-200 px-4 pt-3 sm:px-5 lg:flex-row lg:items-center">
-                  <div className="flex items-center gap-4 overflow-x-auto sm:gap-5">
+                <div className="flex flex-col justify-between gap-3 border-b border-slate-200 px-3.5 pt-3 sm:px-5 lg:flex-row lg:items-center">
+                  <div className="flex items-center gap-4 overflow-x-auto pb-0.5 sm:gap-5">
                     {(
                       [
                         {
@@ -1096,7 +1096,7 @@ export function ManagerDashboard({
                             setStatusFilter(tab.id);
                             setCurrentPage(1);
                           }}
-                          className={`flex cursor-pointer items-center gap-2 border-b-2 pb-3 text-sm font-semibold transition ${
+                          className={`flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap border-b-2 pb-3 text-xs font-semibold transition sm:text-sm ${
                             active
                               ? "border-[#1D4ED8] text-[#1D4ED8]"
                               : "border-transparent text-slate-500 hover:text-slate-800"
@@ -1117,8 +1117,8 @@ export function ManagerDashboard({
                     })}
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2.5 pb-3">
-                    <div className="relative">
+                  <div className="flex w-full flex-wrap items-center gap-2 pb-3 sm:gap-2.5 lg:w-auto">
+                    <div className="relative min-w-0 flex-1 lg:flex-initial">
                       <Building2 className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
                       <select
                         aria-label="Filter by Department"
@@ -1127,7 +1127,7 @@ export function ManagerDashboard({
                           setDepartmentFilter(e.target.value);
                           setCurrentPage(1);
                         }}
-                        className="cursor-pointer rounded-xl border border-slate-200 bg-white py-2 pl-8 pr-7 text-xs font-semibold text-slate-700 focus:border-blue-500 focus:outline-none"
+                        className="w-full cursor-pointer rounded-xl border border-slate-200 bg-white py-2 pl-8 pr-7 text-xs font-semibold text-slate-700 focus:border-blue-500 focus:outline-none lg:w-auto"
                       >
                         <option value="all">All Departments</option>
                         {departments.map((dept) => (
@@ -1143,7 +1143,7 @@ export function ManagerDashboard({
                       onClick={() =>
                         handleOpenReviewStudio(selectedEmployee.id, "reviews")
                       }
-                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#1D4ED8] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#1E40AF]"
+                      className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#1D4ED8] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#1E40AF]"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       <span>Write Review</span>
@@ -1492,7 +1492,7 @@ export function ManagerDashboard({
                 </div>
 
                 {/* Pagination Footer */}
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 px-5 py-3.5 text-xs text-slate-500">
+                <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-100 px-3.5 py-3.5 text-xs text-slate-500 sm:flex-row sm:px-5">
                   <span>
                     {filteredAndSortedRows.length === 0
                       ? "0 employees"
@@ -1502,7 +1502,7 @@ export function ManagerDashboard({
                         )} of ${filteredAndSortedRows.length} employees`}
                   </span>
 
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
                     <select
                       aria-label="Rows per page"
                       value={pageSize}
@@ -1521,13 +1521,14 @@ export function ManagerDashboard({
                       <button
                         type="button"
                         disabled={safePage <= 1}
+                        aria-label="Previous page"
                         onClick={() =>
                           setCurrentPage((p) => Math.max(1, p - 1))
                         }
                         className="inline-flex cursor-pointer items-center gap-1 rounded-lg px-2 py-1 font-medium text-slate-600 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         <ChevronLeft className="h-3.5 w-3.5" />
-                        <span>Previous</span>
+                        <span className="hidden sm:inline">Previous</span>
                       </button>
 
                       {Array.from({ length: totalPages }, (_, i) => i + 1).map(
@@ -1550,12 +1551,13 @@ export function ManagerDashboard({
                       <button
                         type="button"
                         disabled={safePage >= totalPages}
+                        aria-label="Next page"
                         onClick={() =>
                           setCurrentPage((p) => Math.min(totalPages, p + 1))
                         }
                         className="inline-flex cursor-pointer items-center gap-1 rounded-lg px-2 py-1 font-medium text-slate-600 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
                       >
-                        <span>Next</span>
+                        <span className="hidden sm:inline">Next</span>
                         <ChevronRight className="h-3.5 w-3.5" />
                       </button>
                     </div>
@@ -1756,7 +1758,7 @@ export function ManagerDashboard({
                         : "reviews"
                     )
                   }
-                  className="cursor-pointer rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 shadow-2xs focus:border-blue-500 focus:outline-none"
+                  className="w-full max-w-full cursor-pointer rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 shadow-2xs focus:border-blue-500 focus:outline-none sm:w-auto"
                 >
                   {EMPLOYEES.map((emp) => (
                     <option key={emp.id} value={emp.id}>
@@ -1767,7 +1769,7 @@ export function ManagerDashboard({
               </div>
 
               <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
-                <div className="border-b border-slate-100 bg-gradient-to-r from-slate-50 via-blue-50/40 to-white p-6">
+                <div className="border-b border-slate-100 bg-gradient-to-r from-slate-50 via-blue-50/40 to-white p-4 sm:p-6">
                   <div className="flex flex-wrap items-center justify-between gap-4">
                     <div className="flex items-center gap-4">
                       <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#0B1B3B] text-base font-bold text-white shadow-sm">
@@ -1884,7 +1886,7 @@ export function ManagerDashboard({
                   )}
                 </div>
 
-                <form onSubmit={handleSubmitReview} className="space-y-4 p-6">
+                <form onSubmit={handleSubmitReview} className="space-y-4 p-4 sm:p-6">
                   <div className="grid gap-4 lg:grid-cols-3">
                     <ScoreSelector
                       icon={<Target className="h-4 w-4" />}
@@ -2106,7 +2108,7 @@ export function ManagerDashboard({
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#1D4ED8] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1E40AF] disabled:opacity-60"
+                      className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1E40AF] disabled:opacity-60 sm:w-auto"
                     >
                       {submitting ? (
                         <Loader2 className="h-4 w-4 animate-spin" />
@@ -2246,7 +2248,7 @@ export function ManagerDashboard({
           {/* ==================== AI PERFORMANCE COACH VIEW ==================== */}
           {activeNav === "ai_coach" && (
             <div className="space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-gradient-to-br from-[#0B1B3B] via-[#122D61] to-[#1D4ED8] p-6 text-white shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-gradient-to-br from-[#0B1B3B] via-[#122D61] to-[#1D4ED8] p-4 text-white shadow-sm sm:p-6">
                 <div>
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-sky-100">
                     <Sparkles className="h-3.5 w-3.5 text-sky-300" />
@@ -2266,7 +2268,7 @@ export function ManagerDashboard({
                   type="button"
                   onClick={() => void handleAnalyzeTeam()}
                   disabled={analyzingTeam}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-[#0B1B3B] shadow-sm transition hover:bg-sky-50 disabled:opacity-60"
+                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-[#0B1B3B] shadow-sm transition hover:bg-sky-50 disabled:opacity-60 sm:w-auto"
                 >
                   {analyzingTeam ? (
                     <Loader2 className="h-4 w-4 animate-spin" />

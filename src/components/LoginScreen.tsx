@@ -218,7 +218,7 @@ export function LoginScreen({
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-[#0F2942] via-[#133B5C] to-[#0284C7] px-4 pt-16 pb-10">
+    <div className="relative flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-[#0F2942] via-[#133B5C] to-[#0284C7] px-3.5 pt-14 pb-8 sm:px-6 sm:py-12">
       {authMode === "signup" && (
         <button
           type="button"
@@ -233,7 +233,7 @@ export function LoginScreen({
 
       <div className="animate-fade-up w-full max-w-md space-y-4">
         {/* Centered Auth Card */}
-        <div className="rounded-2xl bg-white p-8 shadow-2xl">
+        <div className="rounded-2xl bg-white p-5 shadow-2xl sm:p-8">
           <div className="flex flex-col items-center text-center">
             <CrystalLogo className="h-12 w-12 shadow-sm" />
             <h1 className="mt-3 text-2xl font-bold tracking-tight text-[#0F2942]">

@@ -251,30 +251,30 @@ export function CrystalPeopleApp() {
     <div className="min-h-screen bg-slate-50">
       {/* Top App Bar */}
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="flex w-full flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-3">
+        <div className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 sm:gap-3 sm:px-6 sm:py-3">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={handleBackToPortal}
               aria-label="Back"
               title="Back to Workspaces"
-              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-50"
+              className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-50"
             >
               <ArrowLeft className="h-4 w-4" />
             </button>
-            <CrystalLogo className="h-9 w-9" />
-            <div className="flex items-center gap-2">
-              <span className="text-base font-bold tracking-tight text-slate-900">
+            <CrystalLogo className="h-8 w-8 shrink-0 sm:h-9 sm:w-9" />
+            <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+              <span className="truncate text-sm font-bold tracking-tight text-slate-900 sm:text-base">
                 Crystal People
               </span>
-              <span className="rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-sky-800">
+              <span className="shrink-0 rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-sky-800">
                 Lite
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <span className="inline-flex max-w-[175px] items-center gap-1.5 rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-900 sm:max-w-none">
+          <div className="flex shrink-0 items-center gap-2">
+            <span className="inline-flex max-w-[120px] items-center gap-1.5 rounded-full bg-sky-100 px-2.5 py-1 text-xs font-semibold text-sky-900 sm:max-w-none sm:px-3">
               <UserCheck className="h-3.5 w-3.5 shrink-0 text-sky-700" />
               <span className="truncate">{activeWorkspace.name}</span>
               <span className="hidden sm:inline">· Employee</span>
@@ -283,7 +283,8 @@ export function CrystalPeopleApp() {
             <button
               type="button"
               onClick={handleSignOut}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+              aria-label="Log Out"
+              className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 sm:h-auto sm:px-3"
             >
               <LogOut className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Log Out</span>
