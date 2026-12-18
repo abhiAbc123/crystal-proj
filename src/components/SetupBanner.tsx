@@ -40,8 +40,9 @@ export function SetupBanner({
     sessionAiKey?.provider ?? "gemini"
   );
   const [apiKeyInput, setApiKeyInput] = useState("");
+  const [dismissed, setDismissed] = useState(false);
 
-  if (!health) return null;
+  if (!health || dismissed) return null;
 
   const needsSupabase = !health.supabaseConfigured || !health.dbConnected;
   const effectiveAiReady = health.aiConfigured || Boolean(sessionAiKey?.apiKey);
@@ -107,11 +108,23 @@ export function SetupBanner({
           )}
         </div>
 
-        {!needsSupabase && !needsAi && (
+        {!needsSupabase && !needsAi ? (
           <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700">
             <CheckCircle2 className="h-3.5 w-3.5" />
             All systems operational
           </span>
+        ) : (
+          !needsSupabase && (
+            <button
+              type="button"
+              onClick={() => setDismissed(true)}
+              aria-label="Dismiss AI setup notice"
+              title="Dismiss"
+              className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          )
         )}
       </div>
 
