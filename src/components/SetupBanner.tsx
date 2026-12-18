@@ -27,11 +27,13 @@ export interface SessionAiKey {
 
 export function SetupBanner({
   health,
+  mode = "all",
   sessionAiKey,
   onSaveSessionAiKey,
   onClearSessionAiKey,
 }: {
   health: HealthStatus | null;
+  mode?: "all" | "db_only" | "ai_only";
   sessionAiKey?: SessionAiKey | null;
   onSaveSessionAiKey?: (val: SessionAiKey) => void;
   onClearSessionAiKey?: () => void;
@@ -48,7 +50,10 @@ export function SetupBanner({
   const effectiveAiReady = health.aiConfigured || Boolean(sessionAiKey?.apiKey);
   const needsAi = !effectiveAiReady;
 
-  if (!needsSupabase && !needsAi) {
+  const showSupabase = mode !== "ai_only" && needsSupabase;
+  const showAi = mode !== "db_only" && needsAi;
+
+  if (!showSupabase && !showAi) {
     return null;
   }
 
@@ -128,18 +133,18 @@ export function SetupBanner({
         )}
       </div>
 
-      {(needsSupabase || needsAi) && (
+      {(showSupabase || showAi) && (
         <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50/70 p-3.5 text-xs text-amber-950">
           <div className="flex items-start gap-2.5">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
             <div className="w-full space-y-2">
               <p className="font-semibold">
-                {needsSupabase
+                {showSupabase
                   ? "Database setup needed for live Supabase persistence"
                   : "Connect a Free AI API key to enable AI Copilot, Team Pulse, and Growth Takeaways"}
               </p>
 
-              {needsSupabase && (
+              {showSupabase && (
                 <p>
                   <strong>Supabase:</strong>{" "}
                   {health.dbError
@@ -168,7 +173,7 @@ export function SetupBanner({
                 </p>
               )}
 
-              {needsAi && (
+              {showAi && (
                 <div className="space-y-2">
                   <p>
                     Get a free key from{" "}

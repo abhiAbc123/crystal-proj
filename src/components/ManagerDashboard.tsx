@@ -969,6 +969,7 @@ export function ManagerDashboard({
         <main className="animate-fade-up flex-1 space-y-6 p-4 sm:p-6">
           <SetupBanner
             health={health}
+            mode="db_only"
             sessionAiKey={sessionAiKey}
             onSaveSessionAiKey={onSaveSessionAiKey}
             onClearSessionAiKey={onClearSessionAiKey}
@@ -1968,9 +1969,18 @@ export function ManagerDashboard({
                   </div>
 
                   {refineError && (
-                    <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">
-                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-                      <span>{refineError}</span>
+                    <div className="space-y-3">
+                      <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">
+                        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                        <span>{refineError}</span>
+                      </div>
+                      <SetupBanner
+                        health={health}
+                        mode="ai_only"
+                        sessionAiKey={sessionAiKey}
+                        onSaveSessionAiKey={onSaveSessionAiKey}
+                        onClearSessionAiKey={onClearSessionAiKey}
+                      />
                     </div>
                   )}
 
@@ -2236,9 +2246,18 @@ export function ManagerDashboard({
               </div>
 
               {teamInsightsError && (
-                <div className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
-                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-                  <span>{teamInsightsError}</span>
+                <div className="space-y-3">
+                  <div className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                    <span>{teamInsightsError}</span>
+                  </div>
+                  <SetupBanner
+                    health={health}
+                    mode="ai_only"
+                    sessionAiKey={sessionAiKey}
+                    onSaveSessionAiKey={onSaveSessionAiKey}
+                    onClearSessionAiKey={onClearSessionAiKey}
+                  />
                 </div>
               )}
 

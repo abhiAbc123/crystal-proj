@@ -257,6 +257,7 @@ export function EmployeeDashboard({
     <div className="animate-fade-up space-y-6">
       <SetupBanner
         health={health}
+        mode="db_only"
         sessionAiKey={sessionAiKey}
         onSaveSessionAiKey={onSaveSessionAiKey}
         onClearSessionAiKey={onClearSessionAiKey}
@@ -706,9 +707,18 @@ export function EmployeeDashboard({
         </div>
 
         {aiError && (
-          <div className="m-5 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-            <span>{aiError}</span>
+          <div className="m-5 space-y-3">
+            <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+              <span>{aiError}</span>
+            </div>
+            <SetupBanner
+              health={health}
+              mode="ai_only"
+              sessionAiKey={sessionAiKey}
+              onSaveSessionAiKey={onSaveSessionAiKey}
+              onClearSessionAiKey={onClearSessionAiKey}
+            />
           </div>
         )}
 
