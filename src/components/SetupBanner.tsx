@@ -176,11 +176,16 @@ export function SetupBanner({
                     >
                       Groq Console
                     </a>
-                    , then either add it to{" "}
+                    , then add{" "}
+                    <code className="rounded bg-amber-100 px-1 py-0.5 font-mono">
+                      GEMINI_API_KEY
+                    </code>{" "}
+                    to your hosting Environment Variables (e.g. Vercel →
+                    Settings → Environment Variables + Redeploy) or{" "}
                     <code className="rounded bg-amber-100 px-1 py-0.5 font-mono">
                       .env.local
-                    </code>{" "}
-                    or paste it here for this session:
+                    </code>
+                    , or paste it here for this session:
                   </p>
 
                   {onSaveSessionAiKey && (

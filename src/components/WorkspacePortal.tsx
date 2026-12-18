@@ -16,7 +16,6 @@ import {
 import { MANAGER_USER } from "@/lib/employees";
 import { AuthUser } from "@/lib/types";
 import { CrystalLogo } from "./CrystalLogo";
-import { HealthStatus, SessionAiKey, SetupBanner } from "./SetupBanner";
 
 function getInitials(name: string): string {
   const parts = name.trim().split(/\s+/);
@@ -27,18 +26,10 @@ function getInitials(name: string): string {
 
 export function WorkspacePortal({
   account,
-  health,
-  sessionAiKey,
-  onSaveSessionAiKey,
-  onClearSessionAiKey,
   onEnterWorkspace,
   onSignOut,
 }: {
   account: AuthUser;
-  health: HealthStatus | null;
-  sessionAiKey?: SessionAiKey | null;
-  onSaveSessionAiKey?: (val: SessionAiKey) => void;
-  onClearSessionAiKey?: () => void;
   onEnterWorkspace: (workspaceUser: AuthUser) => void;
   onSignOut: () => void;
 }) {
@@ -122,13 +113,6 @@ export function WorkspacePortal({
             </div>
           </div>
         </div>
-
-        <SetupBanner
-          health={health}
-          sessionAiKey={sessionAiKey}
-          onSaveSessionAiKey={onSaveSessionAiKey}
-          onClearSessionAiKey={onClearSessionAiKey}
-        />
 
         {/* Responsive Elevated Workspace Card */}
         <div className="overflow-hidden rounded-3xl border border-white/20 bg-white/95 p-6 shadow-2xl backdrop-blur-md sm:p-8">

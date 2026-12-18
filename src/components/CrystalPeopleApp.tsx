@@ -215,15 +215,7 @@ export function CrystalPeopleApp() {
 
   // Step 1: Login / Sign Up
   if (!account) {
-    return (
-      <LoginScreen
-        onLogin={handleAuthenticated}
-        health={health}
-        sessionAiKey={sessionAiKey}
-        onSaveSessionAiKey={(val) => aiKeyStore.set(val)}
-        onClearSessionAiKey={() => aiKeyStore.set(null)}
-      />
-    );
+    return <LoginScreen onLogin={handleAuthenticated} />;
   }
 
   // Step 2: Role-scoped Workspace Portal
@@ -231,10 +223,6 @@ export function CrystalPeopleApp() {
     return (
       <WorkspacePortal
         account={account}
-        health={health}
-        sessionAiKey={sessionAiKey}
-        onSaveSessionAiKey={(val) => aiKeyStore.set(val)}
-        onClearSessionAiKey={() => aiKeyStore.set(null)}
         onEnterWorkspace={handleEnterWorkspace}
         onSignOut={handleSignOut}
       />

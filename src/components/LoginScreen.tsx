@@ -21,7 +21,6 @@ import {
 } from "@/lib/employees";
 import { AuthUser, UserRole } from "@/lib/types";
 import { CrystalLogo } from "./CrystalLogo";
-import { HealthStatus, SessionAiKey, SetupBanner } from "./SetupBanner";
 
 const REGISTERED_ACCOUNTS_KEY = "crystal_people_registered_accounts_v1";
 
@@ -44,18 +43,10 @@ function saveRegisteredAccounts(accounts: RegisteredDemoAccount[]) {
 
 export function LoginScreen({
   onLogin,
-  health,
-  sessionAiKey,
-  onSaveSessionAiKey,
-  onClearSessionAiKey,
   initialMode = "login",
   initialRole = "manager",
 }: {
   onLogin: (user: AuthUser) => void;
-  health: HealthStatus | null;
-  sessionAiKey?: SessionAiKey | null;
-  onSaveSessionAiKey?: (val: SessionAiKey) => void;
-  onClearSessionAiKey?: () => void;
   initialMode?: "login" | "signup";
   initialRole?: UserRole;
 }) {
@@ -241,13 +232,6 @@ export function LoginScreen({
       )}
 
       <div className="animate-fade-up w-full max-w-md space-y-4">
-        <SetupBanner
-          health={health}
-          sessionAiKey={sessionAiKey}
-          onSaveSessionAiKey={onSaveSessionAiKey}
-          onClearSessionAiKey={onClearSessionAiKey}
-        />
-
         {/* Centered Auth Card */}
         <div className="rounded-2xl bg-white p-8 shadow-2xl">
           <div className="flex flex-col items-center text-center">
