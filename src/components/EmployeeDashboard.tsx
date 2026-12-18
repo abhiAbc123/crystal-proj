@@ -221,7 +221,7 @@ export function EmployeeDashboard({
     });
   }, [myReviewsDesc, selectedMonthFilter, timelineSearch]);
 
-  const handleGenerateGrowth = async () => {
+  const handleGenerateGrowth = async (overrideKey?: SessionAiKey) => {
     setGenerating(true);
     setAiError(null);
     try {
@@ -230,7 +230,7 @@ export function EmployeeDashboard({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           employeeId: user.id,
-          aiOverride: sessionAiKey ?? undefined,
+          aiOverride: overrideKey ?? sessionAiKey ?? undefined,
         }),
       });
       const data = (await res.json()) as EmployeeGrowthResult & {
@@ -689,7 +689,7 @@ export function EmployeeDashboard({
 
           <button
             type="button"
-            onClick={handleGenerateGrowth}
+            onClick={() => void handleGenerateGrowth()}
             disabled={generating || myReviewsDesc.length === 0}
             className="relative inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-[#0B1B3B] shadow-sm transition hover:bg-sky-50 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
           >
@@ -716,7 +716,11 @@ export function EmployeeDashboard({
               health={health}
               mode="ai_only"
               sessionAiKey={sessionAiKey}
-              onSaveSessionAiKey={onSaveSessionAiKey}
+              onSaveSessionAiKey={(val) => {
+                onSaveSessionAiKey?.(val);
+                setAiError(null);
+                void handleGenerateGrowth(val);
+              }}
               onClearSessionAiKey={onClearSessionAiKey}
             />
           </div>

@@ -13,12 +13,13 @@ export interface ClientAiOverride {
 }
 
 function getServerGeminiKey(): string | undefined {
-  return (
+  const raw =
     process.env.GEMINI_API_KEY ||
     process.env.GOOGLE_GENERATIVE_AI_API_KEY ||
     process.env.GOOGLE_API_KEY ||
-    process.env.NEXT_PUBLIC_GEMINI_API_KEY
-  );
+    process.env.NEXT_PUBLIC_GEMINI_API_KEY;
+  const trimmed = raw?.trim();
+  return trimmed || undefined;
 }
 
 export function getAiConfigStatus(): {
@@ -65,7 +66,7 @@ export async function generateStructuredJson<T>(params: {
   override?: ClientAiOverride;
 }): Promise<{ data: T; provider: string; model: string }> {
   const serverGemini = getServerGeminiKey();
-  const serverGroq = process.env.GROQ_API_KEY;
+  const serverGroq = process.env.GROQ_API_KEY?.trim() || undefined;
 
   const geminiKey =
     serverGemini ||

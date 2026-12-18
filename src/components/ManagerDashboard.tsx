@@ -615,7 +615,7 @@ export function ManagerDashboard({
     }
   };
 
-  const handleRefineComment = async () => {
+  const handleRefineComment = async (overrideKey?: SessionAiKey) => {
     setRefining(true);
     setRefineError(null);
     try {
@@ -632,7 +632,7 @@ export function ManagerDashboard({
           attendance,
           teamwork,
           draftComment: comment,
-          aiOverride: sessionAiKey ?? undefined,
+          aiOverride: overrideKey ?? sessionAiKey ?? undefined,
         }),
       });
 
@@ -652,7 +652,7 @@ export function ManagerDashboard({
     }
   };
 
-  const handleAnalyzeTeam = async () => {
+  const handleAnalyzeTeam = async (overrideKey?: SessionAiKey) => {
     setAnalyzingTeam(true);
     setTeamInsightsError(null);
     try {
@@ -661,7 +661,7 @@ export function ManagerDashboard({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           targetMonth: selectedMonth,
-          aiOverride: sessionAiKey ?? undefined,
+          aiOverride: overrideKey ?? sessionAiKey ?? undefined,
         }),
       });
       const data = (await res.json()) as TeamInsightsResult & {
@@ -1919,7 +1919,7 @@ export function ManagerDashboard({
 
                       <button
                         type="button"
-                        onClick={handleRefineComment}
+                        onClick={() => void handleRefineComment()}
                         disabled={refining || !comment.trim()}
                         className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#1D4ED8] px-3 py-1.5 text-xs font-semibold text-white shadow-2xs transition hover:bg-[#1E40AF] disabled:cursor-not-allowed disabled:opacity-45"
                       >
@@ -1978,7 +1978,11 @@ export function ManagerDashboard({
                         health={health}
                         mode="ai_only"
                         sessionAiKey={sessionAiKey}
-                        onSaveSessionAiKey={onSaveSessionAiKey}
+                        onSaveSessionAiKey={(val) => {
+                          onSaveSessionAiKey?.(val);
+                          setRefineError(null);
+                          void handleRefineComment(val);
+                        }}
                         onClearSessionAiKey={onClearSessionAiKey}
                       />
                     </div>
@@ -2228,7 +2232,7 @@ export function ManagerDashboard({
 
                 <button
                   type="button"
-                  onClick={handleAnalyzeTeam}
+                  onClick={() => void handleAnalyzeTeam()}
                   disabled={analyzingTeam}
                   className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-[#0B1B3B] shadow-sm transition hover:bg-sky-50 disabled:opacity-60"
                 >
@@ -2255,7 +2259,11 @@ export function ManagerDashboard({
                     health={health}
                     mode="ai_only"
                     sessionAiKey={sessionAiKey}
-                    onSaveSessionAiKey={onSaveSessionAiKey}
+                    onSaveSessionAiKey={(val) => {
+                      onSaveSessionAiKey?.(val);
+                      setTeamInsightsError(null);
+                      void handleAnalyzeTeam(val);
+                    }}
                     onClearSessionAiKey={onClearSessionAiKey}
                   />
                 </div>
