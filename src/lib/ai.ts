@@ -12,12 +12,21 @@ export interface ClientAiOverride {
   apiKey: string;
 }
 
+function getServerGeminiKey(): string | undefined {
+  return (
+    process.env.GEMINI_API_KEY ||
+    process.env.GOOGLE_GENERATIVE_AI_API_KEY ||
+    process.env.GOOGLE_API_KEY ||
+    process.env.NEXT_PUBLIC_GEMINI_API_KEY
+  );
+}
+
 export function getAiConfigStatus(): {
   configured: boolean;
   provider: string | null;
   model: string | null;
 } {
-  if (process.env.GEMINI_API_KEY) {
+  if (getServerGeminiKey()) {
     return {
       configured: true,
       provider: "Google Gemini",
@@ -55,7 +64,7 @@ export async function generateStructuredJson<T>(params: {
   temperature?: number;
   override?: ClientAiOverride;
 }): Promise<{ data: T; provider: string; model: string }> {
-  const serverGemini = process.env.GEMINI_API_KEY;
+  const serverGemini = getServerGeminiKey();
   const serverGroq = process.env.GROQ_API_KEY;
 
   const geminiKey =
