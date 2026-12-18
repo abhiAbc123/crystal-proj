@@ -4,6 +4,7 @@ import {
   ClientAiOverride,
   generateStructuredJson,
 } from "@/lib/ai";
+import { buildFallbackTeamInsights } from "@/lib/ai-fallback";
 import { EMPLOYEES } from "@/lib/employees";
 import { getSupabaseServerClient } from "@/lib/supabase";
 import { PerformanceReview } from "@/lib/types";
@@ -117,22 +118,28 @@ Total Persisted Reviews in Supabase: ${reviews.length}
 Per-Employee Monthly History:
 ${summaryLines}`;
 
-    const result = await generateStructuredJson<AiTeamInsightsPayload>({
-      systemInstruction,
-      userPrompt,
-      temperature: 0.2,
-      override: body.aiOverride,
-    });
+    try {
+      const result = await generateStructuredJson<AiTeamInsightsPayload>({
+        systemInstruction,
+        userPrompt,
+        temperature: 0.2,
+        override: body.aiOverride,
+      });
 
-    return NextResponse.json({
-      ...result.data,
-      provider: result.provider,
-      model: result.model,
-    });
-  } catch (err) {
-    if (err instanceof AiNotConfiguredError) {
-      return NextResponse.json({ error: err.message }, { status: 503 });
+      return NextResponse.json({
+        ...result.data,
+        provider: result.provider,
+        model: result.model,
+      });
+    } catch (aiErr) {
+      if (aiErr instanceof AiNotConfiguredError) {
+        return NextResponse.json(
+          buildFallbackTeamInsights({ targetMonth, reviews })
+        );
+      }
+      throw aiErr;
     }
+  } catch (err) {
     const message =
       err instanceof Error ? err.message : "Failed to generate team insights.";
     return NextResponse.json({ error: message }, { status: 500 });

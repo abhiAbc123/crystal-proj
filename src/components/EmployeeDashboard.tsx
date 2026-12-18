@@ -168,6 +168,7 @@ export function EmployeeDashboard({
   const [generating, setGenerating] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
   const [growth, setGrowth] = useState<EmployeeGrowthResult | null>(null);
+  const [showGrowthKeyPrompt, setShowGrowthKeyPrompt] = useState(false);
 
   const myReviewsDesc = useMemo(() => {
     return reviews
@@ -732,10 +733,38 @@ export function EmployeeDashboard({
               <p className="text-sm leading-relaxed text-slate-800">
                 {growth.overallTrajectory}
               </p>
-              <span className="text-[11px] font-medium text-slate-400">
-                Powered by {growth.provider} ({growth.model})
-              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[11px] font-medium text-slate-400">
+                  Powered by {growth.provider} ({growth.model})
+                </span>
+                {growth.isFallback && (
+                  <button
+                    type="button"
+                    onClick={() => setShowGrowthKeyPrompt((prev) => !prev)}
+                    className="cursor-pointer rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-900 transition hover:bg-amber-200"
+                  >
+                    {showGrowthKeyPrompt
+                      ? "Hide Key Setup"
+                      : "Connect Gemini Key"}
+                  </button>
+                )}
+              </div>
             </div>
+
+            {growth.isFallback && showGrowthKeyPrompt && (
+              <SetupBanner
+                health={health}
+                mode="ai_only"
+                sessionAiKey={sessionAiKey}
+                onSaveSessionAiKey={(val) => {
+                  onSaveSessionAiKey?.(val);
+                  setShowGrowthKeyPrompt(false);
+                  setAiError(null);
+                  void handleGenerateGrowth(val);
+                }}
+                onClearSessionAiKey={onClearSessionAiKey}
+              />
+            )}
 
             <div className="grid gap-4 md:grid-cols-3">
               <div className="rounded-xl border border-emerald-200 bg-emerald-50/30 p-4">

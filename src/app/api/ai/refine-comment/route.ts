@@ -4,6 +4,7 @@ import {
   ClientAiOverride,
   generateStructuredJson,
 } from "@/lib/ai";
+import { buildFallbackRefinedComment } from "@/lib/ai-fallback";
 import { getSupabaseServerClient } from "@/lib/supabase";
 import { PerformanceReview } from "@/lib/types";
 
@@ -121,22 +122,34 @@ Manager's Rough Draft / Notes:
 Recent Monthly History:
 ${recentHistoryText}`;
 
-    const result = await generateStructuredJson<AiRefinePayload>({
-      systemInstruction,
-      userPrompt,
-      temperature: 0.25,
-      override: body.aiOverride,
-    });
+    try {
+      const result = await generateStructuredJson<AiRefinePayload>({
+        systemInstruction,
+        userPrompt,
+        temperature: 0.25,
+        override: body.aiOverride,
+      });
 
-    return NextResponse.json({
-      ...result.data,
-      provider: result.provider,
-      model: result.model,
-    });
-  } catch (err) {
-    if (err instanceof AiNotConfiguredError) {
-      return NextResponse.json({ error: err.message }, { status: 503 });
+      return NextResponse.json({
+        ...result.data,
+        provider: result.provider,
+        model: result.model,
+      });
+    } catch (aiErr) {
+      if (aiErr instanceof AiNotConfiguredError) {
+        return NextResponse.json(
+          buildFallbackRefinedComment({
+            employeeName,
+            outputQuality: outputQuality ?? 3,
+            attendance: attendance ?? 3,
+            teamwork: teamwork ?? 3,
+            draftComment,
+          })
+        );
+      }
+      throw aiErr;
     }
+  } catch (err) {
     const message =
       err instanceof Error ? err.message : "AI comment refinement failed.";
     return NextResponse.json({ error: message }, { status: 500 });

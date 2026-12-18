@@ -56,6 +56,7 @@ export interface RefinedCommentResult {
   coachingTip: string;
   provider: string;
   model: string;
+  isFallback?: boolean;
 }
 
 export interface TeamInsightsResult {
@@ -72,6 +73,7 @@ export interface TeamInsightsResult {
   teamFocusTheme: string;
   provider: string;
   model: string;
+  isFallback?: boolean;
 }
 
 export interface EmployeeGrowthResult {
@@ -81,4 +83,5 @@ export interface EmployeeGrowthResult {
   thirtyDayGoal: string;
   provider: string;
   model: string;
+  isFallback?: boolean;
 }

@@ -4,6 +4,7 @@ import {
   ClientAiOverride,
   generateStructuredJson,
 } from "@/lib/ai";
+import { buildFallbackEmployeeGrowth } from "@/lib/ai-fallback";
 import { getEmployeeById } from "@/lib/employees";
 import { getSupabaseServerClient } from "@/lib/supabase";
 import { PerformanceReview } from "@/lib/types";
@@ -86,22 +87,31 @@ Return valid JSON matching this exact schema:
 Monthly Review Timeline:
 ${historyText}`;
 
-    const result = await generateStructuredJson<AiEmployeeGrowthPayload>({
-      systemInstruction,
-      userPrompt,
-      temperature: 0.25,
-      override: body.aiOverride,
-    });
+    try {
+      const result = await generateStructuredJson<AiEmployeeGrowthPayload>({
+        systemInstruction,
+        userPrompt,
+        temperature: 0.25,
+        override: body.aiOverride,
+      });
 
-    return NextResponse.json({
-      ...result.data,
-      provider: result.provider,
-      model: result.model,
-    });
-  } catch (err) {
-    if (err instanceof AiNotConfiguredError) {
-      return NextResponse.json({ error: err.message }, { status: 503 });
+      return NextResponse.json({
+        ...result.data,
+        provider: result.provider,
+        model: result.model,
+      });
+    } catch (aiErr) {
+      if (aiErr instanceof AiNotConfiguredError) {
+        return NextResponse.json(
+          buildFallbackEmployeeGrowth({
+            employeeName: employee?.name ?? employeeId,
+            reviews,
+          })
+        );
+      }
+      throw aiErr;
     }
+  } catch (err) {
     const message =
       err instanceof Error
         ? err.message
