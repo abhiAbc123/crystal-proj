@@ -207,7 +207,7 @@ export function SetupBanner({
                           onChange={(e) => setApiKeyInput(e.target.value)}
                           placeholder={
                             provider === "gemini"
-                              ? "Paste AIza... Gemini API key"
+                              ? "Paste AQ... or AIza... Gemini API key"
                               : "Paste gsk_... Groq API key"
                           }
                           className="w-full rounded-lg border border-amber-300 bg-white py-1.5 pl-8 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:outline-none"
